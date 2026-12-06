@@ -1,15 +1,14 @@
-
 {
   "id": "./",
-  "name": "GYMTRACK",
-  "short_name": "GYMTRACK",
-  "description": "Personal workout tracker",
+  "name": "RepStore – Gym Tracker",
+  "short_name": "RepStore",
+  "description": "Your personal workout tracker.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#10091d",
-  "theme_color": "#10091d",
+  "background_color": "#0f0818",
+  "theme_color": "#0f0818",
   "icons": [
     {
       "src": "./icon.svg",
