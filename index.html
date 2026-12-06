@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10091d">
+  <title>GYMTRACK</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <span class="brand-icon">G</span>
+        <span>GYMTRACK</span>
+      </a>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle theme">☼</button>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL TRAINING SPACE</p>
+          <h1>Workout <span>Tracker</span></h1>
+          <p class="muted">Plan it. Track it. Improve it.</p>
+        </div>
+        <div class="session-box">
+          <span class="eyebrow">WORKOUT TIMER</span>
+          <strong id="sessionTimer">00:00:00</strong>
+          <span id="sessionStatus" class="muted">Ready to start</span>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <button id="startBtn" class="primary-btn">Start Workout</button>
+        <button id="stopBtn" class="secondary-btn">Stop Workout</button>
+        <button id="resetWorkoutBtn" class="danger-btn">Reset Workout</button>
+      </section>
+
+      <section class="day-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR PROGRAM</p>
+            <h2>Training Days</h2>
+          </div>
+          <button id="addDayBtn" class="small-btn">+ Add Day</button>
+        </div>
+        <div id="dayTabs" class="day-tabs"></div>
+      </section>
+
+      <section class="day-heading">
+        <div>
+          <p class="eyebrow" id="dayFocus">BACK & BICEPS</p>
+          <h2 id="dayName">Day 1</h2>
+        </div>
+        <div class="day-actions">
+          <button id="editDayBtn" class="small-btn">Edit Day</button>
+          <button id="deleteDayBtn" class="small-btn danger-outline">Delete Day</button>
+        </div>
+      </section>
+
+      <section class="progress-card">
+        <div class="stats">
+          <div><strong id="completedCount">0</strong><span>Done</span></div>
+          <div><strong id="skippedCount">0</strong><span>Skipped</span></div>
+          <div><strong id="totalTimer">00:00:00</strong><span>Total time</span></div>
+        </div>
+        <div class="progress-label">
+          <span>Daily progress</span>
+          <span id="progressText">0 exercises completed or skipped</span>
+        </div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+      </section>
+
+      <section class="exercise-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR PLAN</p>
+            <h2>Exercises</h2>
+          </div>
+          <button id="addExerciseBtn" class="small-btn">+ Add Exercise</button>
+        </div>
+        <div id="exerciseList" class="exercise-list"></div>
+        <div class="toolbar bottom-toolbar">
+          <button id="skipDayBtn" class="secondary-btn">Skip Day</button>
+          <button id="resetDayBtn" class="danger-btn">Reset Day</button>
+        </div>
+      </section>
+
+      <section class="history-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR RECORD</p>
+            <h2>Workout History</h2>
+          </div>
+          <button id="clearHistoryBtn" class="small-btn danger-outline">Clear History</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+
+    <footer>GYMTRACK <span>•</span> YOUR TRAINING, YOUR PROGRESS</footer>
+  </div>
+
+  <dialog id="detailDialog" class="dialog">
+    <div class="dialog-top">
+      <span class="eyebrow">EXERCISE DETAILS</span>
+      <button id="closeDetail" class="icon-btn" aria-label="Close">×</button>
+    </div>
+    <h2 id="detailName">Exercise</h2>
+    <div class="detail-stats">
+      <div><strong id="detailSets">4</strong><span>Sets</span></div>
+      <div><strong id="detailReps">12-10-8-6</strong><span>Reps</span></div>
+      <div><strong id="detailRest">60s</strong><span>Rest</span></div>
+    </div>
+    <div class="exercise-clock">
+      <span class="eyebrow">EXERCISE TIMER</span>
+      <strong id="exerciseTimer">00:00</strong>
+      <button id="exerciseStartBtn" class="primary-btn">Start Exercise</button>
+    </div>
+    <div class="status-actions">
+      <button id="doneBtn" class="done-btn">Done</button>
+      <button id="skipBtn" class="skip-btn">Skipped</button>
+      <button id="resetExerciseBtn" class="reset-btn">Reset</button>
+    </div>
+    <div class="toolbar">
+      <button id="editExerciseBtn" class="secondary-btn">Edit Exercise</button>
+      <button id="deleteExerciseBtn" class="danger-btn">Delete Exercise</button>
+    </div>
+  </dialog>
+
+  <dialog id="exerciseDialog" class="dialog">
+    <form id="exerciseForm">
+      <div class="dialog-top">
+        <h2 id="exerciseDialogTitle">Add Exercise</h2>
+        <button type="button" id="cancelExercise" class="icon-btn" aria-label="Close">×</button>
+      </div>
+      <label for="exerciseName">Exercise name</label>
+      <input id="exerciseName" required maxlength="70">
+      <label for="exerciseSets">Sets</label>
+      <input id="exerciseSets" type="number" min="1" max="20" value="4" required>
+      <label for="exerciseReps">Reps</label>
+      <input id="exerciseReps" value="12-10-8-6" required maxlength="30">
+      <label for="exerciseRest">Rest (seconds)</label>
+      <input id="exerciseRest" type="number" min="0" max="3600" value="60" required>
+      <button class="primary-btn full-btn" type="submit">Save Exercise</button>
+    </form>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
